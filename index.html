@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AquaMAXX — Uganda's Sport-Cap Pure Water</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --sky: #0ea5e9;
+    --deep: #0369a1;
+    --ice: #e0f2fe;
+    --dark: #0c1a2e;
+    --white: #ffffff;
+    --red: #dc2626;
+    --grey: #64748b;
+    --lightgrey: #f1f5f9;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--white);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    background: rgba(12,26,46,0.95);
+    backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 24px;
+    z-index: 100;
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    color: var(--white);
+    letter-spacing: 2px;
+  }
+  .nav-logo span { color: var(--sky); }
+  .nav-cta {
+    background: var(--sky);
+    color: var(--white);
+    border: none;
+    padding: 9px 20px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .admin-link {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    font-size: 0.8rem;
+    margin-right: 16px;
+    transition: color 0.2s;
+  }
+  .admin-link:hover { color: var(--sky); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--dark) 0%, #0d2a4a 50%, #0c3d6b 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 100px 24px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(14,165,233,0.15) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    animation: pulse 4s ease-in-out infinite;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    width: 900px; height: 900px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(14,165,233,0.07) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    animation: pulse 4s ease-in-out infinite 1s;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: translate(-50%,-50%) scale(1); opacity: 1; }
+    50% { transform: translate(-50%,-50%) scale(1.1); opacity: 0.6; }
+  }
+
+  .hero-badge {
+    background: rgba(14,165,233,0.2);
+    border: 1px solid rgba(14,165,233,0.4);
+    color: var(--sky);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-bottom: 24px;
+    position: relative; z-index: 1;
+  }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.5rem, 12vw, 7rem);
+    color: var(--white);
+    line-height: 0.95;
+    letter-spacing: 4px;
+    position: relative; z-index: 1;
+    margin-bottom: 8px;
+  }
+  .hero h1 span { color: var(--sky); }
+
+  .hero-tagline {
+    font-size: clamp(1rem, 3vw, 1.3rem);
+    color: rgba(255,255,255,0.7);
+    margin: 16px 0 32px;
+    position: relative; z-index: 1;
+    max-width: 480px;
+  }
+
+  /* PRODUCT CAROUSEL */
+  .carousel-wrap {
+    position: relative; z-index: 1;
+    margin: 20px 0 36px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    max-width: 400px;
+    height: 500px;
+  }
+
+  .carousel-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(14,165,233,0.3);
+  }
+
+  .carousel-slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255,255,255,0.1);
+  }
+
+  .carousel-slide.active {
+    opacity: 1;
+  }
+
+  .carousel-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .carousel-nav {
+    position: absolute;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    z-index: 10;
+  }
+
+  .carousel-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.5);
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .carousel-dot.active {
+    background: var(--sky);
+  }
+
+  .carousel-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(14,165,233,0.7);
+    color: white;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+    z-index: 5;
+  }
+
+  .carousel-arrow:hover { background: var(--sky); }
+
+  .carousel-arrow.prev { left: 12px; }
+  .carousel-arrow.next { right: 12px; }
+
+  .hero-btns {
+    display: flex; gap: 12px; flex-wrap: wrap;
+    justify-content: center;
+    position: relative; z-index: 1;
+  }
+  .btn-primary {
+    background: var(--sky);
+    color: white;
+    padding: 14px 32px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 1rem;
+    text-decoration: none;
+    border: none; cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .btn-primary:hover { background: var(--deep); transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent;
+    color: white;
+    padding: 14px 32px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    text-decoration: none;
+    border: 2px solid rgba(255,255,255,0.3);
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--sky); transform: translateY(-2px); }
+
+  /* STATS BAR */
+  .stats-bar {
+    background: var(--sky);
+    padding: 20px 24px;
+    display: flex;
+    justify-content: center;
+    gap: 48px;
+    flex-wrap: wrap;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    color: white;
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.7rem;
+    color: rgba(255,255,255,0.85);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+  }
+
+  /* SECTIONS */
+  section { padding: 72px 24px; }
+
+  .section-eyebrow {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--sky);
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2rem, 6vw, 3.2rem);
+    letter-spacing: 2px;
+    color: var(--dark);
+    margin-bottom: 16px;
+    line-height: 1.1;
+  }
+  .section-sub {
+    color: var(--grey);
+    font-size: 1rem;
+    max-width: 520px;
+    line-height: 1.7;
+  }
+
+  /* FEATURES */
+  .features { background: var(--lightgrey); }
+  .features-inner { max-width: 1000px; margin: 0 auto; }
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+    margin-top: 48px;
+  }
+  .feature-card {
+    background: white;
+    border-radius: 12px;
+    padding: 28px 24px;
+    border-top: 4px solid var(--sky);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .feature-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(14,165,233,0.15); }
+  .feature-icon { font-size: 2rem; margin-bottom: 12px; }
+  .feature-title { font-weight: 700; font-size: 1rem; margin-bottom: 8px; color: var(--dark); }
+  .feature-desc { font-size: 0.88rem; color: var(--grey); line-height: 1.6; }
+
+  /* WHY FLIP CAP */
+  .flip-section { background: var(--dark); color: white; }
+  .flip-inner {
+    max-width: 900px; margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+  }
+  .flip-inner .section-title { color: white; }
+  .flip-inner .section-sub { color: rgba(255,255,255,0.65); }
+  .flip-points { list-style: none; margin-top: 24px; display: flex; flex-direction: column; gap: 14px; }
+  .flip-points li {
+    display: flex; align-items: flex-start; gap: 12px;
+    font-size: 0.95rem; color: rgba(255,255,255,0.85);
+  }
+  .flip-points li::before {
+    content: '✓';
+    background: var(--sky);
+    color: white;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .flip-visual {
+    background: rgba(14,165,233,0.1);
+    border: 1px solid rgba(14,165,233,0.2);
+    border-radius: 16px;
+    padding: 40px;
+    text-align: center;
+  }
+  .flip-big {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 6rem;
+    color: var(--sky);
+    line-height: 1;
+  }
+  .flip-desc { color: rgba(255,255,255,0.6); font-size: 0.9rem; margin-top: 8px; }
+
+  /* BUYERS */
+  .buyers { background: white; }
+  .buyers-inner { max-width: 1000px; margin: 0 auto; }
+  .buyers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-top: 48px;
+  }
+  .buyer-card {
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 20px;
+    transition: border-color 0.2s, background 0.2s;
+    cursor: default;
+  }
+  .buyer-card:hover { border-color: var(--sky); background: var(--ice); }
+  .buyer-emoji { font-size: 1.8rem; margin-bottom: 8px; }
+  .buyer-name { font-weight: 700; font-size: 0.95rem; color: var(--dark); }
+  .buyer-note { font-size: 0.82rem; color: var(--grey); margin-top: 4px; line-height: 1.4; }
+
+  /* PRICING */
+  .pricing { background: var(--lightgrey); }
+  .pricing-inner { max-width: 800px; margin: 0 auto; text-align: center; }
+  .pricing-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-top: 48px;
+  }
+  .price-card {
+    background: white;
+    border-radius: 12px;
+    padding: 32px 24px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    position: relative;
+  }
+  .price-card.featured {
+    background: var(--dark);
+    color: white;
+    transform: scale(1.04);
+    box-shadow: 0 8px 32px rgba(14,165,233,0.3);
+  }
+  .price-badge {
+    position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+    background: var(--sky); color: white;
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 1px;
+    padding: 4px 12px; border-radius: 20px;
+    white-space: nowrap;
+  }
+  .price-size { font-size: 0.8rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--grey); margin-bottom: 8px; }
+  .price-card.featured .price-size { color: rgba(255,255,255,0.6); }
+  .price-amount {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.8rem;
+    color: var(--sky);
+    line-height: 1;
+  }
+  .price-unit { font-size: 0.8rem; color: var(--grey); margin-top: 4px; }
+  .price-card.featured .price-unit { color: rgba(255,255,255,0.5); }
+  .price-note { font-size: 0.82rem; margin-top: 16px; color: var(--grey); }
+  .price-card.featured .price-note { color: rgba(255,255,255,0.6); }
+
+  /* CTA */
+  .cta-section {
+    background: linear-gradient(135deg, var(--sky) 0%, var(--deep) 100%);
+    text-align: center;
+    padding: 80px 24px;
+  }
+  .cta-section h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.2rem, 7vw, 4rem);
+    color: white;
+    letter-spacing: 3px;
+    margin-bottom: 16px;
+  }
+  .cta-section p { color: rgba(255,255,255,0.85); font-size: 1.05rem; margin-bottom: 36px; max-width: 500px; margin-left: auto; margin-right: auto; }
+  .cta-group { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn-white {
+    background: white;
+    color: var(--deep);
+    padding: 14px 32px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 1rem;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.2); }
+  .btn-ghost {
+    background: transparent;
+    color: white;
+    padding: 14px 32px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    text-decoration: none;
+    border: 2px solid rgba(255,255,255,0.5);
+    transition: border-color 0.2s;
+  }
+  .btn-ghost:hover { border-color: white; }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark);
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 28px 24px;
+    font-size: 0.82rem;
+  }
+  footer strong { color: white; }
+
+  /* RESPONSIVE */
+  @media (max-width: 640px) {
+    .flip-inner { grid-template-columns: 1fr; }
+    .flip-visual { display: none; }
+    .stats-bar { gap: 24px; }
+    .price-card.featured { transform: scale(1); }
+    .carousel-wrap { max-width: 300px; height: 400px; }
+  }
+
+  /* ADMIN PANEL */
+  .admin-panel {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.7);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .admin-panel.active {
+    display: flex;
+  }
+
+  .admin-content {
+    background: white;
+    border-radius: 12px;
+    padding: 32px;
+    max-width: 600px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+  }
+
+  .admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    border-bottom: 2px solid var(--lightgrey);
+    padding-bottom: 16px;
+  }
+
+  .admin-header h2 {
+    font-size: 1.5rem;
+    color: var(--dark);
+  }
+
+  .admin-close {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--grey);
+  }
+
+  .photo-list {
+    margin-bottom: 24px;
+  }
+
+  .photo-item {
+    border: 1px solid var(--lightgrey);
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 12px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .photo-item img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 4px;
+  }
+
+  .photo-info {
+    flex: 1;
+  }
+
+  .photo-info input {
+    width: 100%;
+    padding: 6px 8px;
+    margin-bottom: 6px;
+    border: 1px solid var(--lightgrey);
+    border-radius: 4px;
+    font-size: 0.9rem;
+  }
+
+  .photo-actions {
+    display: flex;
+    gap: 8px;
+  }
+
+  .photo-actions button {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  .btn-delete {
+    background: var(--red);
+    color: white;
+  }
+
+  .btn-delete:hover {
+    background: #b91c1c;
+  }
+
+  .btn-add {
+    background: var(--sky);
+    color: white;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    margin-bottom: 16px;
+    width: 100%;
+  }
+
+  .btn-add:hover {
+    background: var(--deep);
+  }
+
+  .add-photo-form {
+    border: 2px dashed var(--sky);
+    border-radius: 8px;
+    padding: 16px;
+    text-align: center;
+    margin-bottom: 16px;
+  }
+
+  .add-photo-form input {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 8px;
+    border: 1px solid var(--lightgrey);
+    border-radius: 4px;
+  }
+
+  .add-photo-form button {
+    background: var(--sky);
+    color: white;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+
+  .add-photo-form button:hover {
+    background: var(--deep);
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Aqua<span>MAXX</span></div>
+  <div style="display: flex; align-items: center;">
+    <a href="#" class="admin-link" onclick="toggleAdmin(); return false;">⚙️ Manage Photos</a>
+    <a href="#order" class="nav-cta">Order Now</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">🇺🇬 Now Available in Uganda</div>
+  <h1>Aqua<span>MAXX</span></h1>
+  <p class="hero-tagline">Ultra-pure drinking water with Uganda's first sport flip-cap — pure, hygienic, unstoppable.</p>
+
+  <!-- PRODUCT CAROUSEL -->
+  <div class="carousel-wrap">
+    <div class="carousel-container">
+      <div id="carousel" class="carousel-container"></div>
+      <button class="carousel-arrow prev" onclick="prevSlide()">❮</button>
+      <button class="carousel-arrow next" onclick="nextSlide()">❯</button>
+      <div class="carousel-nav" id="carousel-nav"></div>
+    </div>
+  </div>
+
+  <div class="hero-btns">
+    <a href="#order" class="btn-primary">Order Wholesale</a>
+    <a href="#features" class="btn-outline">Learn More</a>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat">
+    <div class="stat-num">500ml</div>
+    <div class="stat-label">Bottle Size</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">100%</div>
+    <div class="stat-label">Pure Water</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">UNBS</div>
+    <div class="stat-label">Certified</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">24/7</div>
+    <div class="stat-label">Order Support</div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div class="features-inner">
+    <div class="section-eyebrow">Why Choose AquaMAXX</div>
+    <h2 class="section-title">Built Different.<br>Tastes Pure.</h2>
+    <p class="section-sub">From the unique flip-cap to the ultra-pure source, every detail of AquaMAXX is designed for Uganda's active lifestyle.</p>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🔵</div>
+        <div class="feature-title">Sport Flip-Cap</div>
+        <div class="feature-desc">Uganda's first sport flip-top cap — open with one hand, no spills, easy to drink on the move.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💧</div>
+        <div class="feature-title">Ultra-Pure Water</div>
+        <div class="feature-desc">Multi-stage purification process delivers clean, crisp water that meets international standards.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">✅</div>
+        <div class="feature-title">UNBS Certified</div>
+        <div class="feature-desc">Fully certified by Uganda National Bureau of Standards. Safe for all ages, every time.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🚚</div>
+        <div class="feature-title">Fast Delivery</div>
+        <div class="feature-desc">Reliable and swift distribution across our targeted regional hubs.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FLIP CAP HIGHLIGHT -->
+<section class="flip-section">
+  <div class="flip-inner">
+    <div>
+      <div class="section-eyebrow">The AquaMAXX Difference</div>
+      <h2 class="section-title" style="color:white;">The Flip-Cap<br>Changes Everything</h2>
+      <p class="section-sub">No other packaged water in Uganda has this. It's not just a cap — it's a reason to choose AquaMAXX every time.</p>
+      <ul class="flip-points">
+        <li>Opens with one finger — perfect while driving, exercising, or working</li>
+        <li>Resealable — keep it fresh between sips, no waste</li>
+        <li>Tamper-evident — customers can trust every bottle</li>
+        <li>Hygienic — no touching the mouth of the bottle</li>
+        <li>Distinctive — your customers will notice and remember it</li>
+      </ul>
+    </div>
+    <div class="flip-visual">
+      <div class="flip-big">FLIP</div>
+      <div class="flip-desc">One motion. Open. Drink. Reseal.</div>
+      <div style="margin-top:24px; color:rgba(255,255,255,0.5); font-size:0.8rem; letter-spacing:2px; text-transform:uppercase;">Sport Cap Technology</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO BUYS -->
+<section class="buyers" id="buyers">
+  <div class="buyers-inner">
+    <div class="section-eyebrow">Perfect For</div>
+    <h2 class="section-title">Who Orders AquaMAXX</h2>
+    <p class="section-sub">From corner kiosks to five-star hotels — AquaMAXX fits every business that values quality.</p>
+    <div class="buyers-grid">
+      <div class="buyer-card">
+        <div class="buyer-emoji">🏪</div>
+        <div class="buyer-name">Retail Shops & Kiosks</div>
+        <div class="buyer-note">High turnover, great margins. Customers come back for the cap.</div>
+      </div>
+      <div class="buyer-card">
+        <div class="buyer-emoji">🏢</div>
+        <div class="buyer-name">Offices & Companies</div>
+        <div class="buyer-note">Monthly bulk supply for staff and meetings. Invoicing available.</div>
+      </div>
+      <div class="buyer-card">
+        <div class="buyer-emoji">🏫</div>
+        <div class="buyer-name">Schools & Universities</div>
+        <div class="buyer-note">Canteen-friendly. Safe, certified, affordable for students.</div>
+      </div>
+      <div class="buyer-card">
+        <div class="buyer-emoji">🎉</div>
+        <div class="buyer-name">Events & Weddings</div>
+        <div class="buyer-note">Branded supply for conferences, concerts, and private events.</div>
+      </div>
+      <div class="buyer-card">
+        <div class="buyer-emoji">🏋️</div>
+        <div class="buyer-name">Gyms & Sports Clubs</div>
+        <div class="buyer-note">The sport cap is a natural fit for fitness and training culture.</div>
+      </div>
+      <div class="buyer-card">
+        <div class="buyer-emoji">🏨</div>
+        <div class="buyer-name">Hotels & Restaurants</div>
+        <div class="buyer-note">Premium packaging that matches your hospitality standards.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="pricing-inner">
+    <div class="section-eyebrow">Wholesale Pricing</div>
+    <h2 class="section-title">Simple, Fair Prices</h2>
+    <p class="section-sub" style="margin: 0 auto 0;">Competitive wholesale rates with better margins than leading brands. Call to confirm current pricing.</p>
+    <div class="pricing-cards">
+      <div class="price-card">
+        <div class="price-size">Single Crate</div>
+        <div class="price-amount">UGX</div>
+        <div class="price-unit">Call for price — 24 × 500ml bottles</div>
+        <div class="price-note">Perfect for kiosks and small shops</div>
+      </div>
+      <div class="price-card featured">
+        <div class="price-badge">BEST VALUE</div>
+        <div class="price-size">10+ Crates</div>
+        <div class="price-amount">BULK</div>
+        <div class="price-unit">Discounted rate per crate</div>
+        <div class="price-note">For offices, schools & regular resellers</div>
+      </div>
+      <div class="price-card">
+        <div class="price-size">Monthly Supply</div>
+        <div class="price-amount">AUTO</div>
+        <div class="price-unit">Recurring delivery contract</div>
+        <div class="price-note">For hotels, restaurants & corporates</div>
+      </div>
+    </div>
+    <p style="margin-top:28px; font-size:0.85rem; color:var(--grey);">All prices negotiable for large orders. Free sample crate for first-time bulk buyers.</p>
+  </div>
+</section>
+
+<!-- CTA / ORDER -->
+<section class="cta-section" id="order">
+  <h2>READY TO ORDER?</h2>
+  <p>Call or WhatsApp us today at <strong>+256770987252</strong>. We proudly deliver directly across all cities in Uganda. First bulk order includes a free sample crate.</p>
+  <div class="cta-group">
+    <a href="tel:+256770987252" class="btn-white">📞 Call: +256770987252</a>
+    <a href="https://wa.me/256770987252?text=Hi%2C%20I%27m%20interested%20in%20ordering%20AquaMAXX%20water." class="btn-ghost">💬 WhatsApp Us</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <strong>AquaMAXX Pure Drinking Water</strong> &nbsp;|&nbsp; Across all cities in Uganda &nbsp;|&nbsp; UNBS Certified &nbsp;|&nbsp; © 2026 AquaMAXX. All rights reserved.
+</footer>
+
+<!-- ADMIN PANEL -->
+<div class="admin-panel" id="admin-panel">
+  <div class="admin-content">
+    <div class="admin-header">
+      <h2>Manage Product Photos</h2>
+      <button class="admin-close" onclick="toggleAdmin()">✕</button>
+    </div>
+
+    <button class="btn-add" onclick="showAddForm()">+ Add New Photo</button>
+
+    <div id="add-form" style="display: none;" class="add-photo-form">
+      <input type="text" id="photo-title" placeholder="Photo title (e.g., Product Shot 1)" />
+      <input type="text" id="photo-url" placeholder="Photo URL (paste image link here)" />
+      <button onclick="addPhoto()">Add Photo</button>
+    </div>
+
+    <div class="photo-list" id="photo-list"></div>
+  </div>
+</div>
+
+<script>
+  // Initialize with default photo
+  let photos = [
+    {
+      id: 1,
+      title: "AquaMAXX Bottle",
+      url: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663664449292/MxUTNqWIjTIfneYo.jpg"
+    }
+  ];
+
+  let currentSlide = 0;
+
+  // Load photos from localStorage
+  function loadPhotos() {
+    const saved = localStorage.getItem('aquamaxx-photos');
+    if (saved) {
+      photos = JSON.parse(saved);
+    }
+    renderCarousel();
+    renderPhotoList();
+  }
+
+  // Save photos to localStorage
+  function savePhotos() {
+    localStorage.setItem('aquamaxx-photos', JSON.stringify(photos));
+    renderCarousel();
+  }
+
+  // Render carousel
+  function renderCarousel() {
+    const carousel = document.getElementById('carousel');
+    const nav = document.getElementById('carousel-nav');
+    carousel.innerHTML = '';
+    nav.innerHTML = '';
+
+    photos.forEach((photo, index) => {
+      const slide = document.createElement('div');
+      slide.className = 'carousel-slide' + (index === currentSlide ? ' active' : '');
+      slide.innerHTML = `<img src="${photo.url}" alt="${photo.title}" />`;
+      carousel.appendChild(slide);
+
+      const dot = document.createElement('div');
+      dot.className = 'carousel-dot' + (index === currentSlide ? ' active' : '');
+      dot.onclick = () => goToSlide(index);
+      nav.appendChild(dot);
+    });
+  }
+
+  // Carousel navigation
+  function nextSlide() {
+    currentSlide = (currentSlide + 1) % photos.length;
+    renderCarousel();
+  }
+
+  function prevSlide() {
+    currentSlide = (currentSlide - 1 + photos.length) % photos.length;
+    renderCarousel();
+  }
+
+  function goToSlide(index) {
+    currentSlide = index;
+    renderCarousel();
+  }
+
+  // Admin panel
+  function toggleAdmin() {
+    document.getElementById('admin-panel').classList.toggle('active');
+  }
+
+  function showAddForm() {
+    document.getElementById('add-form').style.display = 'block';
+  }
+
+  function addPhoto() {
+    const title = document.getElementById('photo-title').value.trim();
+    const url = document.getElementById('photo-url').value.trim();
+
+    if (!title || !url) {
+      alert('Please fill in both title and URL');
+      return;
+    }
+
+    photos.push({
+      id: Date.now(),
+      title: title,
+      url: url
+    });
+
+    document.getElementById('photo-title').value = '';
+    document.getElementById('photo-url').value = '';
+    document.getElementById('add-form').style.display = 'none';
+    savePhotos();
+    renderPhotoList();
+  }
+
+  function deletePhoto(id) {
+    if (confirm('Delete this photo?')) {
+      photos = photos.filter(p => p.id !== id);
+      if (currentSlide >= photos.length) {
+        currentSlide = Math.max(0, photos.length - 1);
+      }
+      savePhotos();
+      renderPhotoList();
+    }
+  }
+
+  function renderPhotoList() {
+    const list = document.getElementById('photo-list');
+    list.innerHTML = '';
+
+    photos.forEach(photo => {
+      const item = document.createElement('div');
+      item.className = 'photo-item';
+      item.innerHTML = `
+        <img src="${photo.url}" alt="${photo.title}" />
+        <div class="photo-info">
+          <input type="text" value="${photo.title}" readonly />
+          <div class="photo-actions">
+            <button class="btn-delete" onclick="deletePhoto(${photo.id})">Delete</button>
+          </div>
+        </div>
+      `;
+      list.appendChild(item);
+    });
+  }
+
+  // Initialize on load
+  window.addEventListener('load', loadPhotos);
+</script>
+
+</body>
+</html>
